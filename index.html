@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KuliahTools - File Converter</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563eb">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <h2>KuliahTools<span>.</span></h2>
+        <p>Simple File Converter</p>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <span class="badge">FREE ONLINE CONVERTER</span>
+
+            <h1>Ubah File dengan <span>Mudah.</span></h1>
+
+            <p>
+                Konversi dokumen dan gambar secara praktis.
+                Pilih format, unggah file, dan unduh hasilnya.
+            </p>
+        </section>
+
+        <section class="converter">
+
+            <h3>Pilih jenis konversi</h3>
+
+            <div class="conversion-options">
+
+                <button class="format active" data-format="image-pdf">
+                    JPG / PNG <span>→</span> PDF
+                </button>
+
+                <button class="format" data-format="word-pdf">
+                    WORD <span>→</span> PDF
+                </button>
+
+                <button class="format" data-format="pdf-word">
+                    PDF <span>→</span> WORD
+                </button>
+
+                <button class="format" data-format="pdf-jpg">
+                    PDF <span>→</span> JPG
+                </button>
+
+            </div>
+
+            <div class="upload-area" id="uploadArea">
+
+                <div class="upload-icon" id="uploadIcon">🖼️</div>
+
+                <h3 id="uploadTitle">Masukkan gambar kamu</h3>
+
+                <p id="uploadDescription">
+                    Pilih gambar JPG atau PNG untuk dijadikan PDF.
+                </p>
+
+                <p id="fileInfo">
+                    JPG atau PNG
+                </p>
+
+                <button type="button" id="uploadButton" class="upload-button">
+                    Pilih File
+                </button>
+
+                <input type="file" id="fileInput" hidden>
+
+            </div>
+
+            <button class="convert-button" id="convertButton" disabled>
+                Ubah File Sekarang →
+            </button>
+
+            <p class="privacy">
+                🔒 File diproses dengan aman. Kami tidak menyimpan dokumenmu.
+            </p>
+
+            <p id="statusMessage" class="status"></p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 KuliahTools. Simple tools for everyone.
+    </footer>
+
+
+
+    <!-- Popup Hadiah Stiker -->
+    <div class="gift-overlay" id="giftPopup">
+        <div class="gift-popup">
+
+            <button class="gift-close" id="closeGift">&times;</button>
+
+            <div class="gift-icon">🎁</div>
+
+            <h2>Yeay! Konversi Berhasil!</h2>
+            <p>Ini hadiah kecil dari KuliahTools untuk kamu.</p>
+
+            <div class="sticker">
+                <video id="giftVideo" class="sticker-video" autoplay muted loop playsinline>
+                </video>
+
+                <h3 id="giftTitle">Stiker Spesial!</h3>
+                <p id="giftDescription">Hadiah lucu untuk kamu.</p>
+            </div>
+
+            <a id="downloadGift" class="gift-download" href="" download>
+                ⬇ Download Stiker
+            </a>
+
+            <button class="gift-button" id="closeGiftButton">
+                Terima Kasih ❤️
+            </button>
+
+        </div>
+    </div>
+
+
+
+    <!-- Library PDF -->
+    <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+
+    <!-- JavaScript utama -->
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>
