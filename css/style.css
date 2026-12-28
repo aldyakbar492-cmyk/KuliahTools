@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -6,203 +7,165 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #f8faff;
-    color: #172033;
+    background: #f5f7fb;
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+.container {
+    width: 90%;
+    max-width: 850px;
+    margin: auto;
 }
 
 /* Navbar */
-
 .navbar {
-    height: 75px;
-    padding: 0 8%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: white;
-    border-bottom: 1px solid #e9edf5;
+    background: #ffffff;
+    padding: 20px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
 }
 
 .navbar h2 {
-    font-size: 23px;
-    color: #172554;
-}
-
-.navbar h2 span {
     color: #2563eb;
-}
-
-.navbar p {
-    font-size: 13px;
-    color: #8791a5;
-}
-
-/* Main */
-
-.container {
-    width: 100%;
-    max-width: 850px;
-    margin: 75px auto;
-    padding: 0 20px;
+    font-size: 23px;
 }
 
 /* Hero */
-
 .hero {
     text-align: center;
-    margin-bottom: 40px;
-}
-
-.badge {
-    display: inline-block;
-    padding: 8px 14px;
-    background: #eaf1ff;
-    color: #2563eb;
-    font-size: 10px;
-    font-weight: bold;
-    border-radius: 30px;
-    letter-spacing: 1px;
-    margin-bottom: 20px;
+    padding: 55px 10px 35px;
 }
 
 .hero h1 {
-    font-size: 42px;
-    margin-bottom: 15px;
-    color: #172554;
-}
-
-.hero h1 span {
-    color: #2563eb;
+    font-size: 32px;
+    margin-bottom: 12px;
 }
 
 .hero p {
-    max-width: 500px;
-    margin: auto;
-    color: #7b8498;
-    font-size: 14px;
-    line-height: 1.8;
+    color: #64748b;
+    line-height: 1.6;
 }
 
 /* Converter */
-
 .converter {
-    background: white;
-    border: 1px solid #e8edf5;
-    border-radius: 16px;
+    background: #ffffff;
     padding: 30px;
-    box-shadow: 0 10px 35px #17255408;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+    margin-bottom: 50px;
 }
 
-.converter>h3 {
-    font-size: 15px;
-    margin-bottom: 18px;
+.converter h2 {
+    font-size: 21px;
+    margin-bottom: 20px;
 }
 
-/* Format Options */
-
-.conversion-options {
+/* Format */
+.format-options {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    margin-bottom: 28px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 25px;
 }
 
 .format {
-    padding: 14px 8px;
-    border: 1px solid #e5eaf2;
-    background: white;
+    border: 1px solid #dbe3ef;
+    background: #ffffff;
+    padding: 15px 10px;
     border-radius: 9px;
+    font-size: 14px;
     cursor: pointer;
-    font-size: 11px;
-    font-weight: bold;
-    color: #596579;
-    transition: .2s;
+    color: #334155;
+    transition: 0.2s;
 }
 
 .format:hover {
     border-color: #2563eb;
-    color: #2563eb;
-}
-
-.format span {
-    color: #2563eb;
-    margin: 0 3px;
 }
 
 .format.active {
+    background: #eff6ff;
     border-color: #2563eb;
-    background: #eff5ff;
     color: #2563eb;
+    font-weight: bold;
 }
 
-/* Upload Area */
-
+/* Upload */
 .upload-area {
-    border: 2px dashed #cbd7ea;
+    border: 2px dashed #cbd5e1;
     border-radius: 12px;
-    padding: 40px 15px;
+    padding: 35px 15px;
     text-align: center;
     background: #fafcff;
-    transition: .2s;
 }
 
-.upload-icon {
-    width: 50px;
-    height: 50px;
-    display: grid;
-    place-items: center;
-    margin: 0 auto 18px;
-    background: #eaf1ff;
-    color: #2563eb;
-    font-size: 25px;
-    border-radius: 12px;
+#uploadIcon {
+    font-size: 42px;
+    margin-bottom: 12px;
 }
 
 .upload-area h3 {
-    font-size: 15px;
+    font-size: 18px;
     margin-bottom: 8px;
 }
 
 .upload-area p {
-    font-size: 12px;
-    color: #8993a6;
-    margin-bottom: 20px;
-    overflow-wrap: anywhere;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.5;
 }
 
+/* Tombol pilih file */
 .upload-button {
-    padding: 11px 25px;
-    background: #2563eb;
-    color: white;
-    border: none;
-    border-radius: 7px;
-    cursor: pointer;
+    display: inline-block;
+    background: #eff6ff;
+    color: #2563eb;
+    padding: 12px 25px;
+    border-radius: 8px;
+    margin-top: 18px;
     font-weight: bold;
-    font-size: 12px;
-    transition: .2s;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .upload-button:hover {
-    background: #1d4ed8;
+    background: #dbeafe;
 }
 
-.upload-area.dragging {
-    border-color: #2563eb;
-    background: #eff5ff;
+/* Input file agar tetap kompatibel dengan HP */
+.file-input-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
-/* Convert Button */
+#fileInfo {
+    margin-top: 15px;
+    color: #2563eb;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
 
+/* Tombol konversi */
 .convert-button {
     width: 100%;
     padding: 15px;
-    margin-top: 20px;
-    background: #2563eb;
-    color: white;
+    margin-top: 22px;
     border: none;
     border-radius: 9px;
+    background: #2563eb;
+    color: white;
+    font-size: 15px;
     font-weight: bold;
     cursor: pointer;
-    transition: .2s;
+    transition: 0.2s;
 }
 
 .convert-button:hover:not(:disabled) {
@@ -210,196 +173,125 @@ body {
 }
 
 .convert-button:disabled {
-    background: #b9c8e3;
+    background: #94a3b8;
     cursor: not-allowed;
 }
 
-/* Privacy & Status */
-
-.privacy {
-    text-align: center;
-    font-size: 10px;
-    color: #929bad;
-    margin-top: 18px;
-}
-
-.status {
-    text-align: center;
+/* Status */
+#statusMessage {
     margin-top: 15px;
-    font-size: 12px;
-    color: #2563eb;
-}
-
-/* Footer */
-
-footer {
     text-align: center;
-    padding: 25px;
-    color: #9aa3b4;
-    font-size: 11px;
+    font-size: 14px;
+    color: #2563eb;
+    overflow-wrap: anywhere;
 }
 
-
-
-/* Popup Hadiah */
+/* Popup hadiah */
 .gift-overlay {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.55);
+    background: rgba(15, 23, 42, 0.7);
+    z-index: 9999;
     justify-content: center;
     align-items: center;
-    z-index: 9999;
-    padding: 20px;
+    padding: 15px;
 }
 
 .gift-popup {
-    background: white;
+    background: #ffffff;
     width: 100%;
-    max-width: 380px;
-    padding: 30px 24px;
-    border-radius: 20px;
+    max-width: 400px;
+    padding: 25px;
+    border-radius: 15px;
     text-align: center;
     position: relative;
-    animation: giftShow 0.3s ease;
-}
-
-.gift-icon {
-    font-size: 55px;
-    margin-bottom: 10px;
 }
 
 .gift-popup h2 {
-    color: #2563eb;
     margin-bottom: 10px;
+    color: #2563eb;
 }
 
 .gift-popup p {
     color: #64748b;
+    margin-bottom: 18px;
     font-size: 14px;
 }
 
-.sticker {
-    background: #eff6ff;
-    border: 2px dashed #93c5fd;
-    border-radius: 18px;
-    padding: 20px;
-    margin: 22px 0;
-}
-
-.sticker span {
-    font-size: 35px;
-}
-
-.sticker h3 {
-    color: #2563eb;
-    font-size: 25px;
-    margin: 8px 0;
-}
-
-.sticker p {
-    margin: 5px 0;
-}
-
-.gift-message {
-    margin-bottom: 20px;
-}
-
-.gift-button {
-    width: 100%;
-    padding: 13px;
-    border: none;
-    border-radius: 10px;
-    background: #2563eb;
-    color: white;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.gift-close {
+.close-gift {
     position: absolute;
     right: 15px;
     top: 10px;
     border: none;
-    background: none;
-    font-size: 28px;
+    background: transparent;
+    font-size: 27px;
     cursor: pointer;
     color: #64748b;
 }
 
-
-/* Video Stiker Hadiah */
-.sticker-video {
+#giftVideo {
     width: 100%;
-    max-width: 220px;
-    max-height: 260px;
-    object-fit: contain;
-    border-radius: 15px;
-    display: block;
-    margin: 0 auto 12px;
-    background: #fce7f3;
+    max-height: 300px;
+    border-radius: 10px;
+    background: #000000;
 }
 
-.gift-download {
+.download-gift {
     display: block;
-    width: 100%;
-    box-sizing: border-box;
-    padding: 13px;
-    margin-bottom: 10px;
-    border-radius: 10px;
-    background: #16a34a;
+    margin-top: 15px;
+    padding: 12px;
+    background: #2563eb;
     color: white;
     text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
     font-weight: bold;
-    text-align: center;
 }
 
-.gift-download:hover {
-    background: #15803d;
+.close-gift-button {
+    width: 100%;
+    padding: 11px;
+    margin-top: 10px;
+    background: #e2e8f0;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
 }
 
-@keyframes giftShow {
-    from {
-        opacity: 0;
-        transform: scale(0.8);
-    }
-
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
-}
-
-/* Responsive */
-
+/* Tampilan HP */
 @media (max-width: 600px) {
-
-    .navbar {
-        padding: 0 20px;
-    }
-
-    .navbar p {
-        font-size: 10px;
-    }
-
     .container {
-        margin: 45px auto;
+        width: 92%;
+    }
+
+    .hero {
+        padding: 40px 5px 25px;
     }
 
     .hero h1 {
-        font-size: 31px;
+        font-size: 25px;
     }
 
     .hero p {
-        font-size: 12px;
+        font-size: 14px;
     }
 
     .converter {
         padding: 20px 15px;
     }
 
-    .conversion-options {
-        grid-template-columns: repeat(2, 1fr);
+    .format-options {
+        gap: 9px;
     }
 
+    .format {
+        padding: 13px 7px;
+        font-size: 12px;
+    }
+
+    .upload-area {
+        padding: 30px 12px;
+    }
 }

@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "kuliahtools-v2";
+const CACHE_NAME = "kuliahtools-v3";
 
 const FILES_TO_CACHE = [
     "./",
