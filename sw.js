@@ -1,5 +1,4 @@
-
-const CACHE_NAME = "kuliahtools-v3";
+const CACHE_NAME = "kuliahtools-v4";
 
 const FILES_TO_CACHE = [
     "./",
@@ -36,9 +35,16 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
     if (event.request.method !== "GET") return;
 
+    // Ambil versi terbaru dulu; cache hanya dipakai saat offline
     event.respondWith(
-        caches.match(event.request).then((cachedResponse) => {
-            return cachedResponse || fetch(event.request);
-        })
+        fetch(event.request, { cache: "no-cache" })
+            .then((response) => {
+                if (response.status === 200 && event.request.url.startsWith(self.location.origin)) {
+                    const copy = response.clone();
+                    caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+                }
+                return response;
+            })
+            .catch(() => caches.match(event.request))
     );
 });

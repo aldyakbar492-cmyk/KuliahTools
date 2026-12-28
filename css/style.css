@@ -1,3 +1,6 @@
+/* =========================
+   RESET & DASAR
+========================= */
 
 * {
     margin: 0;
@@ -6,97 +9,127 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #f5f7fb;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f8fafc;
     color: #1e293b;
     min-height: 100vh;
+    line-height: 1.5;
 }
 
 .container {
-    width: 90%;
-    max-width: 850px;
-    margin: auto;
+    width: min(100% - 40px, 1000px);
+    margin: 0 auto;
 }
 
-/* Navbar */
+/* =========================
+   NAVBAR
+========================= */
+
 .navbar {
+    width: 100%;
     background: #ffffff;
-    padding: 20px 0;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    border-bottom: 1px solid #e2e8f0;
+    padding: 18px 0;
 }
 
 .navbar h2 {
     color: #2563eb;
     font-size: 23px;
+    font-weight: 700;
 }
 
-/* Hero */
+/* =========================
+   HERO
+========================= */
+
 .hero {
     text-align: center;
-    padding: 55px 10px 35px;
+    padding: 65px 15px 40px;
 }
 
 .hero h1 {
-    font-size: 32px;
+    font-size: clamp(26px, 4vw, 36px);
+    font-weight: 700;
+    letter-spacing: -0.7px;
     margin-bottom: 12px;
 }
 
 .hero p {
     color: #64748b;
-    line-height: 1.6;
+    font-size: 15px;
 }
 
-/* Converter */
+/* =========================
+   CONVERTER
+========================= */
+
 .converter {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto 60px;
+    padding: 32px;
     background: #ffffff;
-    padding: 30px;
-    border-radius: 15px;
-    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
-    margin-bottom: 50px;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.04);
 }
 
 .converter h2 {
-    font-size: 21px;
+    font-size: 20px;
     margin-bottom: 20px;
 }
 
-/* Format */
+/* =========================
+   FORMAT OPTIONS
+========================= */
+
 .format-options {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
     margin-bottom: 25px;
 }
 
 .format {
-    border: 1px solid #dbe3ef;
+    min-height: 52px;
+    padding: 12px;
     background: #ffffff;
-    padding: 15px 10px;
+    border: 1px solid #e2e8f0;
     border-radius: 9px;
+    color: #475569;
     font-size: 14px;
+    font-weight: 600;
     cursor: pointer;
-    color: #334155;
-    transition: 0.2s;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
 
 .format:hover {
-    border-color: #2563eb;
+    background: #f8fafc;
+    border-color: #93c5fd;
 }
 
 .format.active {
     background: #eff6ff;
-    border-color: #2563eb;
     color: #2563eb;
-    font-weight: bold;
+    border-color: #2563eb;
 }
 
-/* Upload */
+/* =========================
+   UPLOAD AREA
+========================= */
+
 .upload-area {
+    width: 100%;
+    min-height: 225px;
+    padding: 35px 20px;
+    background: #f8fbff;
     border: 2px dashed #cbd5e1;
     border-radius: 12px;
-    padding: 35px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    background: #fafcff;
 }
 
 #uploadIcon {
@@ -106,34 +139,42 @@ body {
 
 .upload-area h3 {
     font-size: 18px;
-    margin-bottom: 8px;
+    margin-bottom: 7px;
 }
 
 .upload-area p {
+    max-width: 100%;
     color: #64748b;
     font-size: 14px;
-    line-height: 1.5;
+    overflow-wrap: anywhere;
 }
 
 /* Tombol pilih file */
+
 .upload-button {
-    display: inline-block;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 43px;
+    padding: 11px 25px;
+    margin-top: 18px;
     background: #eff6ff;
     color: #2563eb;
-    padding: 12px 25px;
     border-radius: 8px;
-    margin-top: 18px;
-    font-weight: bold;
+    font-size: 14px;
+    font-weight: 700;
     cursor: pointer;
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
+    transition: background 0.2s;
 }
 
 .upload-button:hover {
     background: #dbeafe;
 }
 
-/* Input file agar tetap kompatibel dengan HP */
+/* Input file tetap dapat diakses melalui label */
+
 .file-input-hidden {
     position: absolute;
     width: 1px;
@@ -147,25 +188,31 @@ body {
 }
 
 #fileInfo {
+    width: 100%;
     margin-top: 15px;
     color: #2563eb;
-    font-weight: bold;
+    font-size: 13px;
+    font-weight: 600;
     overflow-wrap: anywhere;
 }
 
-/* Tombol konversi */
+/* =========================
+   TOMBOL KONVERSI
+========================= */
+
 .convert-button {
     width: 100%;
-    padding: 15px;
+    min-height: 50px;
     margin-top: 22px;
+    padding: 13px 20px;
     border: none;
     border-radius: 9px;
     background: #2563eb;
-    color: white;
+    color: #ffffff;
     font-size: 15px;
-    font-weight: bold;
+    font-weight: 700;
     cursor: pointer;
-    transition: 0.2s;
+    transition: background 0.2s;
 }
 
 .convert-button:hover:not(:disabled) {
@@ -177,121 +224,264 @@ body {
     cursor: not-allowed;
 }
 
-/* Status */
 #statusMessage {
     margin-top: 15px;
     text-align: center;
-    font-size: 14px;
     color: #2563eb;
+    font-size: 14px;
     overflow-wrap: anywhere;
 }
 
-/* Popup hadiah */
+/* =========================
+   POPUP HADIAH
+========================= */
+
 .gift-overlay {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(15, 23, 42, 0.7);
     z-index: 9999;
     justify-content: center;
     align-items: center;
-    padding: 15px;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.7);
 }
 
 .gift-popup {
-    background: #ffffff;
-    width: 100%;
-    max-width: 400px;
-    padding: 25px;
-    border-radius: 15px;
-    text-align: center;
     position: relative;
+    width: 100%;
+    max-width: 420px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 28px;
+    background: #ffffff;
+    border-radius: 16px;
+    text-align: center;
 }
 
 .gift-popup h2 {
     margin-bottom: 10px;
     color: #2563eb;
+    font-size: 21px;
 }
 
 .gift-popup p {
-    color: #64748b;
     margin-bottom: 18px;
+    color: #64748b;
     font-size: 14px;
 }
 
 .close-gift {
     position: absolute;
-    right: 15px;
     top: 10px;
+    right: 15px;
     border: none;
     background: transparent;
-    font-size: 27px;
-    cursor: pointer;
     color: #64748b;
+    font-size: 28px;
+    cursor: pointer;
 }
 
 #giftVideo {
+    display: block;
     width: 100%;
     max-height: 300px;
-    border-radius: 10px;
+    margin: 0 auto;
     background: #000000;
+    border-radius: 10px;
+}
+
+.download-gift,
+.close-gift-button {
+    display: block;
+    width: 100%;
+    min-height: 43px;
+    margin-top: 13px;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
 }
 
 .download-gift {
-    display: block;
-    margin-top: 15px;
-    padding: 12px;
     background: #2563eb;
-    color: white;
+    color: #ffffff;
     text-decoration: none;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: bold;
 }
 
 .close-gift-button {
-    width: 100%;
-    padding: 11px;
-    margin-top: 10px;
     background: #e2e8f0;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: bold;
+    color: #334155;
 }
 
-/* Tampilan HP */
-@media (max-width: 600px) {
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 768px) {
+    .hero {
+        padding-top: 50px;
+    }
+
+    .converter {
+        padding: 25px;
+    }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 480px) {
     .container {
-        width: 92%;
+        width: calc(100% - 28px);
+    }
+
+    .navbar {
+        padding: 15px 0;
+    }
+
+    .navbar h2 {
+        font-size: 21px;
     }
 
     .hero {
-        padding: 40px 5px 25px;
+        padding: 38px 5px 28px;
     }
 
     .hero h1 {
-        font-size: 25px;
+        font-size: 26px;
+        line-height: 1.25;
     }
 
     .hero p {
-        font-size: 14px;
+        font-size: 13px;
     }
 
     .converter {
         padding: 20px 15px;
+        margin-bottom: 35px;
+        border-radius: 12px;
+    }
+
+    .converter h2 {
+        font-size: 18px;
+        margin-bottom: 16px;
     }
 
     .format-options {
         gap: 9px;
+        margin-bottom: 20px;
     }
 
     .format {
-        padding: 13px 7px;
+        min-height: 48px;
+        padding: 10px 5px;
         font-size: 12px;
     }
 
     .upload-area {
-        padding: 30px 12px;
+        min-height: 210px;
+        padding: 25px 12px;
+    }
+
+    #uploadIcon {
+        font-size: 36px;
+    }
+
+    .upload-area h3 {
+        font-size: 16px;
+    }
+
+    .upload-area p {
+        font-size: 12px;
+    }
+
+    .upload-button {
+        min-height: 42px;
+        padding: 10px 22px;
+        font-size: 13px;
+    }
+
+    .convert-button {
+        min-height: 47px;
+        font-size: 14px;
+    }
+
+    .gift-popup {
+        padding: 25px 18px;
     }
 }
+
+/* =========================
+   HP SANGAT KECIL
+========================= */
+
+@media (max-width: 340px) {
+    .format-options {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 23px;
+    }
+
+    .converter {
+        padding: 16px 12px;
+    }
+}
+
+/* =========================
+   PELENGKAP (elemen yang belum punya style)
+========================= */
+
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px 16px;
+    padding-left: max(20px, calc((100% - 1000px) / 2));
+    padding-right: max(20px, calc((100% - 1000px) / 2));
+}
+
+.navbar p { color: #64748b; font-size: 13px; }
+
+.badge {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 5px 12px;
+    border-radius: 99px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.hero h1 span { color: #2563eb; }
+
+.converter h3 { margin-bottom: 14px; }
+.upload-area h3 { margin-bottom: 7px; }
+
+.upload-button:focus-visible,
+.file-input-hidden:focus-visible { outline: 2px solid #2563eb; }
+.upload-area:focus-within .upload-button { outline: 2px solid #2563eb; outline-offset: 2px; }
+
+.privacy {
+    margin-top: 14px;
+    text-align: center;
+    color: #64748b;
+    font-size: 12px;
+}
+
+footer {
+    padding: 0 20px 30px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.gift-icon { font-size: 40px; }

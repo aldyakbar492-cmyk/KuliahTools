@@ -34,7 +34,7 @@
 
             <h3>Pilih jenis konversi</h3>
 
-            <div class="conversion-options">
+            <div class="format-options">
 
                 <button class="format active" data-format="image-pdf">
                     JPG / PNG <span>→</span> PDF
@@ -68,11 +68,11 @@
                     JPG atau PNG
                 </p>
 
-                <button type="button" id="uploadButton" class="upload-button">
+                <label for="fileInput" id="uploadButton" class="upload-button">
                     Pilih File
-                </button>
+                </label>
 
-                <input type="file" id="fileInput" hidden>
+                <input type="file" id="fileInput" class="file-input-hidden" accept=".jpg,.jpeg,.png">
 
             </div>
 
@@ -100,7 +100,7 @@
     <div class="gift-overlay" id="giftPopup">
         <div class="gift-popup">
 
-            <button class="gift-close" id="closeGift">&times;</button>
+            <button class="close-gift" id="closeGift">&times;</button>
 
             <div class="gift-icon">🎁</div>
 
@@ -115,11 +115,11 @@
                 <p id="giftDescription">Hadiah lucu untuk kamu.</p>
             </div>
 
-            <a id="downloadGift" class="gift-download" href="" download>
+            <a id="downloadGift" class="download-gift" href="" download>
                 ⬇ Download Stiker
             </a>
 
-            <button class="gift-button" id="closeGiftButton">
+            <button class="close-gift-button" id="closeGiftButton">
                 Terima Kasih ❤️
             </button>
 
