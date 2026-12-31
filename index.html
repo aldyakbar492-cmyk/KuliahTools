@@ -1,10 +1,13 @@
+
 <!DOCTYPE html>
 <html lang="id">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>KuliahTools - File Converter</title>
+
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#2563eb">
     <link rel="stylesheet" href="css/style.css">
@@ -64,15 +67,18 @@
                     Pilih gambar JPG atau PNG untuk dijadikan PDF.
                 </p>
 
-                <p id="fileInfo">
-                    JPG atau PNG
-                </p>
+                <p id="fileInfo">JPG atau PNG</p>
 
-                <label for="fileInput" id="uploadButton" class="upload-button">
+                <!-- Input file langsung berada di dalam label -->
+                <label id="uploadButton" class="upload-button">
                     Pilih File
-                </label>
 
-                <input type="file" id="fileInput" class="file-input-hidden" accept=".jpg,.jpeg,.png">
+                    <input
+                        type="file"
+                        id="fileInput"
+                        accept=".jpg,.jpeg,.png"
+                    >
+                </label>
 
             </div>
 
@@ -94,10 +100,9 @@
         © 2026 KuliahTools. Simple tools for everyone.
     </footer>
 
-
-
     <!-- Popup Hadiah Stiker -->
     <div class="gift-overlay" id="giftPopup">
+
         <div class="gift-popup">
 
             <button class="close-gift" id="closeGift">&times;</button>
@@ -105,17 +110,33 @@
             <div class="gift-icon">🎁</div>
 
             <h2>Yeay! Konversi Berhasil!</h2>
+
             <p>Ini hadiah kecil dari KuliahTools untuk kamu.</p>
 
             <div class="sticker">
-                <video id="giftVideo" class="sticker-video" autoplay muted loop playsinline>
+
+                <video
+                    id="giftVideo"
+                    class="sticker-video"
+                    autoplay
+                    muted
+                    loop
+                    playsinline>
                 </video>
 
                 <h3 id="giftTitle">Stiker Spesial!</h3>
-                <p id="giftDescription">Hadiah lucu untuk kamu.</p>
+
+                <p id="giftDescription">
+                    Hadiah lucu untuk kamu.
+                </p>
+
             </div>
 
-            <a id="downloadGift" class="download-gift" href="" download>
+            <a
+                id="downloadGift"
+                class="download-gift"
+                href=""
+                download>
                 ⬇ Download Stiker
             </a>
 
@@ -124,9 +145,8 @@
             </button>
 
         </div>
+
     </div>
-
-
 
     <!-- Library PDF -->
     <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
@@ -135,5 +155,4 @@
     <script src="js/script.js"></script>
 
 </body>
-
 </html>

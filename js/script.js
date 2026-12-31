@@ -1,4 +1,8 @@
 
+/* =========================
+   ELEMENT HTML
+========================= */
+
 const formatButtons = document.querySelectorAll(".format");
 
 const fileInput = document.getElementById("fileInput");
@@ -20,10 +24,17 @@ const giftTitle = document.getElementById("giftTitle");
 const giftDescription = document.getElementById("giftDescription");
 const downloadGift = document.getElementById("downloadGift");
 
+/* =========================
+   VARIABEL
+========================= */
+
 let selectedFormat = "image-pdf";
 let selectedFile = null;
 
-// Daftar video hadiah
+/* =========================
+   VIDEO HADIAH
+========================= */
+
 const giftStickers = [
     "assets/1.mp4",
     "assets/stiker2_sahabat.mp4",
@@ -32,38 +43,48 @@ const giftStickers = [
     "assets/stiker5_sombong.mp4"
 ];
 
-// Pengaturan format
+/* =========================
+   PENGATURAN FORMAT
+========================= */
+
 const formats = {
     "image-pdf": {
         accept: ".jpg,.jpeg,.png",
-        title: "Pilih Gambar",
-        description: "Pilih gambar JPG atau PNG dari perangkatmu",
-        icon: "🖼️"
+        title: "Masukkan gambar kamu",
+        description: "Pilih gambar JPG atau PNG untuk dijadikan PDF.",
+        icon: "🖼️",
+        defaultInfo: "JPG atau PNG"
     },
 
     "word-pdf": {
         accept: ".doc,.docx",
-        title: "Pilih Dokumen Word",
-        description: "Pilih dokumen DOC atau DOCX",
-        icon: "📄"
+        title: "Masukkan dokumen Word",
+        description: "Pilih dokumen Word untuk dijadikan PDF.",
+        icon: "📄",
+        defaultInfo: "DOC atau DOCX"
     },
 
     "pdf-word": {
         accept: ".pdf",
-        title: "Pilih File PDF",
-        description: "Pilih dokumen PDF yang ingin diubah",
-        icon: "📕"
+        title: "Masukkan file PDF",
+        description: "Pilih PDF yang ingin diubah menjadi Word.",
+        icon: "📕",
+        defaultInfo: "PDF"
     },
 
     "pdf-jpg": {
         accept: ".pdf",
-        title: "Pilih File PDF",
-        description: "Pilih PDF yang ingin diubah menjadi JPG",
-        icon: "🖼️"
+        title: "Masukkan file PDF",
+        description: "Pilih PDF yang ingin diubah menjadi JPG.",
+        icon: "🖼️",
+        defaultInfo: "PDF"
     }
 };
 
-// Ekstensi yang diperbolehkan
+/* =========================
+   EKSTENSI FILE
+========================= */
+
 const allowedExtensions = {
     "image-pdf": ["jpg", "jpeg", "png"],
     "word-pdf": ["doc", "docx"],
@@ -71,8 +92,12 @@ const allowedExtensions = {
     "pdf-jpg": ["pdf"]
 };
 
-// Mengganti format
+/* =========================
+   MENGGANTI FORMAT
+========================= */
+
 function updateFormat(format) {
+
     selectedFormat = format;
     selectedFile = null;
 
@@ -85,15 +110,21 @@ function updateFormat(format) {
     uploadTitle.textContent = setting.title;
     uploadDescription.textContent = setting.description;
 
-    fileInfo.textContent = "";
+    fileInfo.textContent = setting.defaultInfo;
+
     statusMessage.textContent = "";
 
     convertButton.disabled = true;
 }
 
-// Tombol pilihan format
+/* =========================
+   TOMBOL PILIH FORMAT
+========================= */
+
 formatButtons.forEach(button => {
+
     button.addEventListener("click", () => {
+
         formatButtons.forEach(item => {
             item.classList.remove("active");
         });
@@ -101,26 +132,42 @@ formatButtons.forEach(button => {
         button.classList.add("active");
 
         updateFormat(button.dataset.format);
+
     });
+
 });
 
-// Memilih file
+/* =========================
+   MEMILIH FILE
+========================= */
+
 fileInput.addEventListener("change", () => {
+
     const file = fileInput.files[0];
 
     if (!file) return;
 
-    const extension = file.name.split(".").pop().toLowerCase();
+    const extension = file.name
+        .split(".")
+        .pop()
+        .toLowerCase();
 
     const validExtension =
         allowedExtensions[selectedFormat].includes(extension);
 
     if (!validExtension) {
+
         selectedFile = null;
+
         fileInfo.textContent = "Format file tidak sesuai.";
-        statusMessage.textContent = "Silakan pilih file yang benar.";
+
+        statusMessage.textContent =
+            "Silakan pilih file dengan format yang benar.";
+
         convertButton.disabled = true;
+
         fileInput.value = "";
+
         return;
     }
 
@@ -128,31 +175,56 @@ fileInput.addEventListener("change", () => {
 
     fileInfo.textContent = `File dipilih: ${file.name}`;
 
-    statusMessage.textContent = "File berhasil dipilih.";
+    statusMessage.textContent =
+        "File berhasil dipilih.";
 
     convertButton.disabled = false;
+
 });
 
-// Konversi file
+/* =========================
+   TOMBOL KONVERSI
+========================= */
+
 convertButton.addEventListener("click", async () => {
+
     if (!selectedFile) {
-        statusMessage.textContent = "Silakan pilih file terlebih dahulu.";
+
+        statusMessage.textContent =
+            "Silakan pilih file terlebih dahulu.";
+
         return;
     }
 
     if (selectedFormat === "image-pdf") {
+
         await convertImageToPDF();
+
     } else {
+
         statusMessage.textContent =
             "Fitur konversi ini belum tersedia. Kita kerjakan berikutnya.";
+
     }
+
 });
 
-// Konversi gambar ke PDF
+/* =========================
+   KONVERSI GAMBAR KE PDF
+========================= */
+
 async function convertImageToPDF() {
+
     try {
+
         convertButton.disabled = true;
-        statusMessage.textContent = "Sedang mengonversi file...";
+
+        statusMessage.textContent =
+            "Sedang mengonversi file...";
+
+        if (typeof PDFLib === "undefined") {
+            throw new Error("Library PDF belum berhasil dimuat.");
+        }
 
         const { PDFDocument } = PDFLib;
 
@@ -160,13 +232,18 @@ async function convertImageToPDF() {
 
         const imageBytes = await selectedFile.arrayBuffer();
 
+        const fileName = selectedFile.name.toLowerCase();
+
         let image;
 
-        if (selectedFile.type === "image/png" ||
-            selectedFile.name.toLowerCase().endsWith(".png")) {
+        if (fileName.endsWith(".png")) {
+
             image = await pdfDoc.embedPng(imageBytes);
+
         } else {
+
             image = await pdfDoc.embedJpg(imageBytes);
+
         }
 
         const page = pdfDoc.addPage([
@@ -195,75 +272,140 @@ async function convertImageToPDF() {
         link.download = "hasil-konversi.pdf";
 
         document.body.appendChild(link);
+
         link.click();
+
         link.remove();
 
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        setTimeout(() => {
+            URL.revokeObjectURL(url);
+        }, 5000);
 
-        statusMessage.textContent = "Konversi berhasil! PDF sudah dibuat.";
+        statusMessage.textContent =
+            "Konversi berhasil! PDF sudah dibuat.";
 
         showGift();
 
     } catch (error) {
-        console.error(error);
+
+        console.error("Kesalahan konversi:", error);
 
         statusMessage.textContent =
-            "Terjadi kesalahan saat mengonversi file.";
+            "Terjadi kesalahan saat mengonversi file. Coba file lain.";
 
     } finally {
+
         convertButton.disabled = !selectedFile;
+
     }
+
 }
 
-// Menampilkan popup hadiah
+/* =========================
+   MENAMPILKAN POPUP HADIAH
+========================= */
+
 function showGift() {
+
     const randomIndex = Math.floor(
         Math.random() * giftStickers.length
     );
 
     const selectedVideo = giftStickers[randomIndex];
 
-    giftTitle.textContent = "Yeay! Konversi Berhasil 🎉";
+    giftTitle.textContent =
+        "Stiker Spesial! 🎉";
 
     giftDescription.textContent =
         "Terima kasih sudah menggunakan KuliahTools!";
 
     giftVideo.src = selectedVideo;
+
     downloadGift.href = selectedVideo;
 
     giftPopup.style.display = "flex";
 
     giftVideo.load();
+
+    const playPromise = giftVideo.play();
+
+    if (playPromise !== undefined) {
+        playPromise.catch(error => {
+            console.log("Video menunggu interaksi pengguna:", error);
+        });
+    }
+
 }
 
-// Menutup popup
+/* =========================
+   MENUTUP POPUP
+========================= */
+
 function hideGift() {
+
     giftPopup.style.display = "none";
 
     giftVideo.pause();
+
     giftVideo.removeAttribute("src");
+
     giftVideo.load();
+
+    downloadGift.href = "";
+
 }
 
 closeGift.addEventListener("click", hideGift);
+
 closeGiftButton.addEventListener("click", hideGift);
 
-// Menutup popup saat klik area luar
-giftPopup.addEventListener("click", (event) => {
+/* =========================
+   KLIK AREA LUAR POPUP
+========================= */
+
+giftPopup.addEventListener("click", event => {
+
     if (event.target === giftPopup) {
+
         hideGift();
+
     }
+
 });
 
-// Service Worker PWA
+/* =========================
+   SERVICE WORKER PWA
+========================= */
+
 if ("serviceWorker" in navigator) {
+
     window.addEventListener("load", () => {
+
         navigator.serviceWorker.register("./sw.js")
+
             .then(() => {
-                console.log("KuliahTools PWA berhasil dijalankan!");
+
+                console.log(
+                    "KuliahTools PWA berhasil dijalankan!"
+                );
+
             })
+
             .catch(error => {
-                console.error("PWA gagal dijalankan:", error);
+
+                console.error(
+                    "PWA gagal dijalankan:",
+                    error
+                );
+
             });
+
     });
+
 }
+
+/* =========================
+   FORMAT AWAL
+========================= */
+
+updateFormat("image-pdf");
